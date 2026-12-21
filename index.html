@@ -38,7 +38,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 /* ---------- stage ---------- */
 .stage{position:relative;width:min(100vw,430px);height:min(100dvh,880px);background:var(--page);overflow:hidden;border-radius:38px;box-shadow:0 30px 80px rgba(42,23,181,.35),0 0 0 9px #1b1474;isolation:isolate}
 @media (min-width:521px){.stage{width:430px;height:880px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--fit,1))}}
-@media (max-width:520px){.stage{width:100vw;height:100dvh;border-radius:0;box-shadow:none;transform:none;position:relative;left:auto;top:auto}}
+@media (max-width:520px){.stage{width:100vw;height:100dvh;border-radius:0;box-shadow:none;transform:none;position:relative;left:auto;top:auto}
+.screen{zoom:var(--z,1)}}
 .blobs{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .blobs i{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;animation:drift 14s var(--glide) infinite}
 .blobs i:nth-child(1){width:260px;height:260px;left:-80px;top:-60px;background:#bcd0ff}
@@ -882,6 +883,6 @@ stage.addEventListener('pointerup',e=>{if(!tracking)return;tracking=false;const 
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')go('next');if(e.key==='ArrowLeft'||e.key==='Escape')sub.length?pop():go('prev')});
 render('cover',{}, 'fade');
 </script>
-<script>(function(){function f(){var h=innerHeight-48,w=innerWidth-48;document.documentElement.style.setProperty('--fit',Math.max(.4,Math.min(1,h/880,w/430)).toFixed(3))}f();addEventListener('resize',f)})();</script>
+<script>(function(){function f(){var h=innerHeight-48,w=innerWidth-48;document.documentElement.style.setProperty('--z',innerWidth<=520?Math.max(.66,Math.min(1,innerHeight/800)).toFixed(3):1);document.documentElement.style.setProperty('--fit',Math.max(.4,Math.min(1,h/880,w/430)).toFixed(3))}f();addEventListener('resize',f)})();</script>
 </body>
 </html>
